@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="LA FAMILIA CLAN — The Best. Komunitet, respekt dhe makina.">
+<title>LA FAMILIA CLAN | THE BEST</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080808;--panel:#121212;--panel2:#171717;--line:#292929;--red:#e50918;--white:#f5f5f5;--muted:#929292;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.9);backdrop-filter:blur(16px);border-bottom:1px solid #222}.navin{max-width:var(--max);margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-family:'Barlow Condensed';font-size:25px;font-weight:800;letter-spacing:1.2px}.brand img{width:43px;height:43px;object-fit:contain}.brand span{color:var(--red)}.links{display:flex;gap:23px;color:#bbb;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.links a:hover{color:white}.menu{display:none;background:none;border:1px solid #333;color:white;padding:8px 11px;border-radius:8px}
+.wrap{max-width:var(--max);margin:auto;padding:0 22px}.hero{min-height:610px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding-top:50px;padding-bottom:65px}.eyebrow{color:var(--red);font-size:11px;letter-spacing:4px;font-weight:800;text-transform:uppercase}.hero h1{font-family:'Barlow Condensed';font-size:clamp(65px,10vw,125px);line-height:.82;letter-spacing:-2px;margin:18px 0}.hero h1 span{display:block;color:var(--red)}.hero p{max-width:510px;color:#aaa;line-height:1.8;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 21px;background:var(--red);color:white;border:1px solid var(--red);font-size:11px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);background:#b9000c}.btn.outline{background:transparent;border-color:#444}.btn.outline:hover{border-color:var(--red)}.heroart{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px}.heroart:before{content:"";position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(229,9,24,.17),transparent 68%)}.heroart img{position:relative;width:min(100%,440px);filter:drop-shadow(0 20px 60px #000)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:100px}.stat{padding:24px;text-align:center;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-family:'Barlow Condensed';font-size:36px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+section{padding:0 0 105px}.sectionhead{display:flex;align-items:center;gap:15px;margin-bottom:32px}.sectionhead:before{content:"";width:7px;height:62px;background:var(--red)}.sectionhead h2{font-family:'Barlow Condensed';font-size:clamp(35px,5vw,55px);line-height:1;margin:0;text-transform:uppercase;letter-spacing:1px}.sectionhead p{color:var(--muted);font-size:12px;margin:7px 0 0}
+.roleblock{margin-bottom:36px}.role-title{font-family:'Barlow Condensed';font-size:25px;letter-spacing:2px;color:#999;text-transform:uppercase;margin:0 0 14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person{background:linear-gradient(145deg,#171717,#101010);border:1px solid #292929;padding:22px;position:relative;overflow:hidden}.person:after{content:"";position:absolute;right:-28px;top:-30px;width:100px;height:100px;border:1px solid #282828;border-radius:50%}.person-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--red);margin:0 0 12px}.person-photo.placeholder{display:flex;align-items:center;justify-content:center;background:#222;color:#aaa;font-family:"Barlow Condensed";font-size:25px}.adminform input[type=file],.adminitem input[type=file]{max-width:100%;color:#aaa;font-size:11px}.adminitem{flex-wrap:wrap}.adminitem .admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adminitem .admin-actions input{max-width:180px}.tag{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:800;text-transform:uppercase}.person h3{font-family:'Barlow Condensed';font-size:36px;margin:7px 0 2px}.pid{color:#888;font-size:12px}.handle{display:inline-block;margin-top:17px;padding-bottom:4px;border-bottom:1px solid var(--red);font-weight:700;font-size:13px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shot{position:relative;overflow:hidden;background:#111;border:1px solid #292929}.shot:first-child{grid-row:span 2}.shot img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;transition:transform .45s}.shot:hover img{transform:scale(1.04)}.shot:first-child img{min-height:450px}
+.applygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}.applycopy{color:#aaa;line-height:1.8;font-size:14px}.applycopy strong{color:white}.formbox{background:var(--panel);border:1px solid #292929;padding:28px}.field{margin-bottom:18px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#ddd}.field input,.field select,.field textarea{width:100%;background:#090909;border:1px solid #303030;color:white;padding:15px;outline:none;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}.field textarea{min-height:110px;resize:vertical}.formbox .btn{width:100%;padding:17px}.note{font-size:11px;color:#777;line-height:1.6;margin-top:12px}
+.admin{border-top:1px solid #292929;padding-top:70px}.adminbox{background:#101010;border:1px solid #292929;padding:25px}.adminlogin{display:flex;gap:10px;max-width:480px}.adminlogin input{flex:1;min-width:0;background:#080808;border:1px solid #333;padding:13px;color:white}.adminpanel{display:none}.adminpanel.active{display:block}.adminbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.adminbar h3{font-family:'Barlow Condensed';font-size:28px;margin:0}.adminform{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.adminform input,.adminform select{background:#080808;border:1px solid #333;color:white;padding:12px;min-width:0}.adminlist{display:grid;gap:8px}.adminitem{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#171717;padding:12px}.adminitem small{color:#888}.tiny{padding:8px 10px;font-size:10px}.footer{border-top:1px solid #222;padding:28px 0 36px;text-align:center;color:#777;font-size:11px;letter-spacing:2px}.footer b{color:#eee}.footer span{color:var(--red)}
+@media(max-width:760px){.links{display:none;position:absolute;top:67px;left:0;right:0;background:#101010;padding:20px 25px;flex-direction:column;border-bottom:1px solid #333}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;gap:0;padding-top:65px;min-height:auto}.heroart{min-height:270px}.heroart img{width:280px}.stats{margin-bottom:75px}.cards{grid-template-columns:1fr 1fr}.applygrid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.shot:first-child{grid-row:auto}.shot:first-child img,.shot img{min-height:0;aspect-ratio:16/9}.adminform{grid-template-columns:1fr}.formbox{padding:19px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.hero h1{font-size:76px}.wrap{padding:0 17px}.navin{padding-left:17px;padding-right:17px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="navin">
+<a class="brand" href="#home"><img src="assets/la-familia-logo.png" alt="LA Familia logo">LA <span>FAMILIA</span></a>
+<div class="links" id="links"><a href="#about">Rreth nesh</a><a href="#members">Stafi</a><a href="#gallery">Galeria</a><a href="#apply">Apliko</a><a href="#admin">Admin</a></div>
+<button class="menu" id="menuBtn" aria-label="Hap menunë">☰</button>
+</div></nav>
+<main>
+<div class="wrap" id="home">
+<section class="hero">
+<div><div class="eyebrow">Welcome to the family</div><h1>LA FAMILIA<span>CLAN</span></h1>
+<p><strong>THE BEST.</strong> Një komunitet i ndërtuar mbi respektin, besnikërinë dhe pasionin për lojën. Këtu nuk jemi thjesht anëtarë — jemi një familje.</p>
+<div class="actions"><a class="btn" href="#apply">Apliko tani</a><a class="btn outline" href="#members">Njih stafin</a></div></div>
+<div class="heroart"><img src="assets/la-familia-logo.png" alt="Logo LA Familia"></div>
+</section>
+<div class="stats"><div class="stat"><strong>LA FAMILIA</strong><small>Një familje</small></div><div class="stat"><strong>RESPEKT</strong><small>Rregulli ynë</small></div><div class="stat"><strong>THE BEST</strong><small>Qëllimi ynë</small></div></div>
+<section id="about"><div class="sectionhead"><div><h2>Një familje. Një emër.</h2><p>RESPEKT • BESNIKËRI • BASHKIM</p></div></div>
+<p class="applycopy" style="max-width:760px">LA FAMILIA CLAN është një komunitet ku çdo anëtar ka rëndësi. Respekto stafin dhe anëtarët, përfaqëso klanin me dinjitet dhe jep maksimumin në çdo aktivitet.</p></section>
+<section id="members"><div class="sectionhead"><div><h2>Stafi i klanit</h2><p>Njih personat që përfaqësojnë LA FAMILIA</p></div></div><div id="roster"></div></section>
+<section id="gallery"><div class="sectionhead"><div><h2>Momente nga ne</h2><p>LA FAMILIA IN ACTION</p></div></div>
+<div class="gallery"><div class="shot"><img src="assets/gallery-1.webp" alt="Makinat e klanit në lojë"></div><div class="shot"><img src="assets/gallery-2.webp" alt="Takim i anëtarëve të klanit"></div><div class="shot"><img src="assets/gallery-3.webp" alt="Makinat e klanit"></div></div></section>
+<section id="apply"><div class="sectionhead"><div><h2>Kërkesë për klan</h2><p>Plotëso të dhënat dhe dërgo aplikimin</p></div></div>
+<div class="applygrid"><div class="applycopy"><strong>Gati për t'u bërë pjesë e LA FAMILIA?</strong><br><br>Plotëso ID-në e lojës, zgjidh pozicionin ku dëshiron të aplikosh dhe shkruaj një mesazh të shkurtër. Stafi do ta shqyrtojë kërkesën tënde.<br><br><strong>Me respekt nga liderat e LA FAMILIA.</strong></div>
+<form class="formbox" id="applicationForm"><div class="field"><label for="gameid">ID E LOJËS</label><input id="gameid" required maxlength="32" placeholder="p.sh. AB123456"></div>
+<div class="field"><label for="position">POZICIONI KU APLIKON</label><select id="position"><option>PRESIDENT</option><option>VICE PRESIDENT</option><option>ADMIN</option><option>MEMBER</option></select></div>
+<div class="field"><label for="recipient">KUJT T'I DËRGOHET MESAZHI</label><select id="recipient"><option>KRISTI</option><option>BLACK</option><option>KRUTANI</option></select></div>
+<div class="field"><label for="message">MESAZHI YT</label><textarea id="message" required maxlength="500">Përshëndetje, dua të bëhem pjesë e LA FAMILIA. Shpresoj të më pranoni. RESPEKTE!</textarea></div>
+<button class="btn" type="submit">Dërgo aplikimin</button><div class="note">Aplikimi përgatitet si mesazh për TikTok. Kontrolloje mesazhin para se ta dërgosh.</div></form></div></section>
+<section class="admin" id="admin"><div class="sectionhead"><div><h2>Admin panel</h2><p>LA FAMILIA • CONTROL CENTER</p></div></div>
+<div class="adminbox"><div id="loginArea"><p class="applycopy">Hyr vetëm nëse je pjesë e stafit të autorizuar.</p><form class="adminlogin" id="loginForm"><input id="adminCode" type="password" placeholder="Kodi i administratorit" autocomplete="off" required><button class="btn" type="submit">Hyr</button></form><div class="note" id="loginMessage"></div></div>
+<div class="adminpanel" id="adminPanel"><div class="adminbar"><h3>Menaxho anëtarët</h3><button class="btn outline tiny" id="logoutBtn">Dil nga admini</button></div>
+<form class="adminform" id="memberForm"><input id="mRole" placeholder="Roli (p.sh. ADMIN)" required><input id="mName" placeholder="Emri" required><input id="mId" placeholder="ID e lojës"><input id="mTikTok" placeholder="TikTok @username"><input id="mPhoto" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Foto e lojtarit"><button class="btn" type="submit">Shto anëtar</button></form>
+<div class="adminlist" id="adminList"></div><p class="note">Anëtarët dhe fotot ruhen në Netlify Blobs dhe shfaqen për të gjithë vizitorët.</p></div>
+</div></section>
+</div>
+</main>
+<footer class="footer">ME RESPEKT NGA LIDERAT E LA FAMILIA<br><br><b>LA FAMILIA CLAN</b> <span>•</span> THE BEST<br><br>DESIGNED BY <b>AMTECH</b></footer>
+<script>
+const API_URL="/.netlify/functions/api";
+let members=[];
+let adminToken="";
+const roster=document.getElementById("roster");
+const esc=(v)=>String(v??"");
+async function apiError(res){let d={};try{d=await res.json()}catch{};throw new Error(d.error||"Ndodhi një gabim. Provo përsëri.")}
+async function loadMembers(){
+ try{const res=await fetch(API_URL,{cache:"no-store"});if(!res.ok)await apiError(res);const data=await res.json();members=Array.isArray(data.members)?data.members:[];render();}
+ catch(err){roster.innerHTML='<p class="applycopy">Lista nuk u ngarkua. Kontrollo konfigurimin e Netlify Functions.</p>';console.error(err);}
+}
+function render(){
+ roster.innerHTML="";
+ const roles=[...new Set(members.map(m=>(m.role||"MEMBER").toUpperCase()))];
+ roles.forEach(role=>{
+  const block=document.createElement("div");block.className="roleblock";
+  const title=document.createElement("h3");title.className="role-title";title.textContent=role;block.appendChild(title);
+  const cards=document.createElement("div");cards.className="cards";
+  members.filter(m=>(m.role||"MEMBER").toUpperCase()===role).forEach(m=>{
+   const card=document.createElement("article");card.className="person";
+   if(m.photoUrl){const photo=document.createElement("img");photo.className="person-photo";photo.src=m.photoUrl;photo.alt="Foto e "+m.name;photo.loading="lazy";card.appendChild(photo);}
+   const tag=document.createElement("div");tag.className="tag";tag.textContent=m.role||"MEMBER";
+   const name=document.createElement("h3");name.textContent=m.name||"";
+   const id=document.createElement("div");id.className="pid";id.textContent="ID: "+(m.gameId||m.id||"—");
+   const link=document.createElement("div");link.className="handle";link.textContent="TikTok "+(m.tiktok||"—");
+   card.append(tag,name,id,link);cards.appendChild(card);
+  });
+  block.appendChild(cards);roster.appendChild(block);
+ });
+ renderAdmin();
+}
+function renderAdmin(){
+ const list=document.getElementById("adminList");if(!list)return;list.innerHTML="";
+ members.forEach(m=>{
+  const item=document.createElement("div");item.className="adminitem";
+  const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=m.name+" — "+m.role;
+  const small=document.createElement("small");small.textContent=(m.gameId||m.id||"Pa ID")+" · "+(m.tiktok||"Pa TikTok")+(m.photoUrl?" · Me foto":" · Pa foto");
+  info.append(strong,document.createElement("br"),small);
+  const actions=document.createElement("div");actions.className="admin-actions";
+  const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.setAttribute("aria-label","Ndrysho foton e "+m.name);
+  file.onchange=async()=>{if(!file.files?.[0])return;const fd=new FormData();fd.append("id",m.id);fd.append("photo",file.files[0]);try{const res=await fetch(API_URL,{method:"PATCH",headers:{Authorization:"Bearer "+adminToken},body:fd});if(!res.ok)await apiError(res);const d=await res.json();members=d.members;render();}catch(e){alert(e.message);}};
+  const removePhoto=document.createElement("button");removePhoto.className="btn outline tiny";removePhoto.type="button";removePhoto.textContent="Hiq foton";removePhoto.disabled=!m.photoUrl;
+  removePhoto.onclick=async()=>{if(!confirm("Ta heqim foton e këtij lojtari?"))return;const fd=new FormData();fd.append("id",m.id);fd.append("removePhoto","true");try{const res=await fetch(API_URL,{method:"PATCH",headers:{Authorization:"Bearer "+adminToken},body:fd});if(!res.ok)await apiError(res);const d=await res.json();members=d.members;render();}catch(e){alert(e.message);}};
+  const del=document.createElement("button");del.className="btn outline tiny";del.textContent="Fshi lojtarin";del.type="button";
+  del.onclick=async()=>{if(!confirm("Ta fshijmë këtë lojtar dhe foton e tij?"))return;try{const res=await fetch(API_URL+"?id="+encodeURIComponent(m.id),{method:"DELETE",headers:{Authorization:"Bearer "+adminToken}});if(!res.ok)await apiError(res);const d=await res.json();members=d.members;render();}catch(e){alert(e.message);}};
+  actions.append(file,removePhoto,del);item.append(info,actions);list.appendChild(item);
+ });
+}
+document.getElementById("menuBtn").onclick=()=>document.getElementById("links").classList.toggle("open");
+document.querySelectorAll(".links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("links").classList.remove("open")));
+document.getElementById("applicationForm").addEventListener("submit",e=>{
+ e.preventDefault();const id=document.getElementById("gameid").value.trim();const role=document.getElementById("position").value;const who=document.getElementById("recipient").value;const msg=document.getElementById("message").value.trim();
+ const text=`Përshëndetje ${who}, dua të aplikoj në LA FAMILIA CLAN.\nID e lojës: ${id}\nPozicioni: ${role}\nMesazhi: ${msg}`;
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).catch(()=>{});
+ window.open("https://www.tiktok.com/@lf_kristi","_blank","noopener");alert("Mesazhi u përgatit. Hape TikTok dhe dërgoja stafit.");
+});
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const message=document.getElementById("loginMessage");message.textContent="Duke verifikuar...";
+ try{const res=await fetch(API_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"login",code:document.getElementById("adminCode").value})});if(!res.ok)await apiError(res);const d=await res.json();adminToken=d.token;document.getElementById("loginArea").style.display="none";document.getElementById("adminPanel").classList.add("active");message.textContent="";renderAdmin();}
+ catch(err){message.textContent=err.message;}
+});
+document.getElementById("logoutBtn").onclick=()=>{adminToken="";document.getElementById("loginArea").style.display="block";document.getElementById("adminPanel").classList.remove("active");document.getElementById("adminCode").value="";};
+document.getElementById("memberForm").addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget;const photo=document.getElementById("mPhoto").files?.[0];
+ if(photo&&photo.size>3*1024*1024){alert("Fotoja duhet të jetë maksimumi 3 MB.");return;}
+ const fd=new FormData();fd.append("role",document.getElementById("mRole").value.trim());fd.append("name",document.getElementById("mName").value.trim());fd.append("gameId",document.getElementById("mId").value.trim());fd.append("tiktok",document.getElementById("mTikTok").value.trim());if(photo)fd.append("photo",photo);
+ try{const res=await fetch(API_URL,{method:"PUT",headers:{Authorization:"Bearer "+adminToken},body:fd});if(!res.ok)await apiError(res);const d=await res.json();members=d.members;form.reset();render();}
+ catch(err){alert(err.message);}
+});
+loadMembers();
+</script>
+</body></html>
