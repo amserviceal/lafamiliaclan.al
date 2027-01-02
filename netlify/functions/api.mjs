@@ -1,91 +1,164 @@
 import { getStore } from "@netlify/blobs";
+import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 
-const STORE_NAME = "la-familia-clan";
-const MEMBERS_KEY = "members.json";
-const DEFAULT_MEMBERS = [
-  { id: "leader-kristi", role: "LEADER", name: "KRISTI", gameId: "ELBAS4N1", tiktok: "@lf_kristi" },
-  { id: "leader-black", role: "LEADER 2", name: "BLACK", gameId: "BLACK001", tiktok: "@user_black007" },
-  { id: "leader-krutani", role: "LEADER 2", name: "KRUTANI", gameId: "AK000111", tiktok: "@krutan111" },
-  { id: "president-ledi", role: "PRESIDENT", name: "LEDI", gameId: "QN424864", tiktok: "@lf_ledi_007" },
-  { id: "admin-bigu", role: "ADMIN", name: "BIGU", gameId: "KL000000", tiktok: "@b1gu_5" },
-  { id: "admin-ledi", role: "ADMIN", name: "LEDI", gameId: "LEDI007", tiktok: "@lf_ledi_007" }
-];
-const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-const imageStore = () => getStore({ name: STORE_NAME, consistency: "strong" });
-const clean = v => String(v ?? "").trim().slice(0, 80);
-function b64url(bytes) { let s=""; for (const b of bytes) s+=String.fromCharCode(b); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,""); }
-function unb64url(s) { s=s.replace(/-/g,"+").replace(/_/g,"/"); const raw=atob(s+"=".repeat((4-s.length%4)%4)); return Uint8Array.from(raw,c=>c.charCodeAt(0)); }
-async function keyFor(secret) { return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]); }
-async function makeToken(secret) { const payload=b64url(new TextEncoder().encode(JSON.stringify({exp:Date.now()+8*60*60*1000}))); const sig=new Uint8Array(await crypto.subtle.sign("HMAC",await keyFor(secret),new TextEncoder().encode(payload))); return payload+"."+b64url(sig); }
-async function checkToken(request,secret) { const auth=request.headers.get("authorization")||""; const token=auth.startsWith("Bearer ")?auth.slice(7):""; const [payload,signature,extra]=token.split("."); if(!payload||!signature||extra)return false; try { const ok=await crypto.subtle.verify("HMAC",await keyFor(secret),unb64url(signature),new TextEncoder().encode(payload)); return ok && JSON.parse(new TextDecoder().decode(unb64url(payload))).exp>Date.now(); } catch { return false; } }
-async function readMembers(store) { const data=await store.get(MEMBERS_KEY,{type:"json",consistency:"strong"}); return Array.isArray(data)?data:DEFAULT_MEMBERS; }
-async function writeMembers(store,members) { await store.setJSON(MEMBERS_KEY,members); }
-function publicMembers(members,requestUrl) { const base=new URL(requestUrl); return members.map(m=>({...m,photoUrl:m.photoKey?`${base.pathname}?photo=${encodeURIComponent(m.id)}&v=${encodeURIComponent(m.photoVersion||"1")}`:null})); }
-function validatePhoto(file) { return file instanceof File && ["image/jpeg","image/png","image/webp"].includes(file.type) && file.size>0 && file.size<=3*1024*1024; }
+const STORE = "la-familia-data";
+const KEY = "players.json";
 
-export default async (request) => {
-  const store=imageStore();
-  const adminCode=Netlify.env.get("LA_FAMILIA_ADMIN_CODE");
-  const sessionSecret=Netlify.env.get("LA_FAMILIA_SESSION_SECRET");
-  const url=new URL(request.url);
+function response(statusCode, data) {
+  return {
+    statusCode,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store"
+    },
+    body: JSON.stringify(data)
+  };
+}
 
-  // Public player-photo delivery. Only photos linked to a current player can be read.
-  if(request.method==="GET" && url.searchParams.has("photo")) {
-    const id=url.searchParams.get("photo");
-    const members=await readMembers(store); const member=members.find(m=>m.id===id);
-    if(!member?.photoKey)return json({error:"Photo not found."},404);
-    const found=await store.getWithMetadata(member.photoKey,{type:"blob",consistency:"strong"});
-    if(!found?.data)return json({error:"Photo not found."},404);
-    const contentType=found.metadata?.contentType||"image/jpeg";
-    return new Response(found.data,{headers:{"content-type":contentType,"cache-control":"public, max-age=300","x-content-type-options":"nosniff"}});
+function getSecret() {
+  return process.env.ADMIN_PASSWORD || "";
+}
+
+function sign(value) {
+  return createHmac("sha256", getSecret())
+    .update(value)
+    .digest("hex");
+}
+
+function createToken() {
+  const payload = `${Date.now() + 43200000}.${randomUUID()}`;
+  return Buffer.from(payload).toString("base64url") + "." + sign(payload);
+}
+
+function authorized(event) {
+  const auth = event.headers?.authorization || "";
+  if (!auth.startsWith("Bearer ")) return false;
+
+  const token = auth.slice(7);
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+
+  let payload;
+  try {
+    payload = Buffer.from(parts[0], "base64url").toString();
+  } catch {
+    return false;
   }
-  if(request.method==="GET") return json({members:publicMembers(await readMembers(store),request.url)});
 
-  if(request.method==="POST") {
-    if(!adminCode||!sessionSecret)return json({error:"Admin secrets are not configured in Netlify."},503);
-    let body;try{body=await request.json();}catch{return json({error:"Invalid JSON."},400);}
-    if(body.action!=="login"||typeof body.code!=="string"||body.code!==adminCode)return json({error:"Kodi i administratorit nuk është i saktë."},401);
-    return json({token:await makeToken(sessionSecret),expiresIn:28800});
+  const expected = Buffer.from(sign(payload));
+  const received = Buffer.from(parts[1]);
+
+  if (
+    expected.length !== received.length ||
+    !timingSafeEqual(expected, received)
+  ) return false;
+
+  return Number(payload.split(".")[0]) > Date.now();
+}
+
+function getPath(event) {
+  return new URL(
+    event.rawUrl || event.path,
+    "https://example.com"
+  ).pathname.replace(/^\/\.netlify\/functions\/api/, "");
+}
+
+export default async function handler(event) {
+  const path = getPath(event);
+  const method = event.httpMethod;
+
+  if (method === "OPTIONS") return response(204, {});
+
+  if (!getSecret()) {
+    return response(503, {
+      error: "ADMIN_PASSWORD nuk është konfiguruar në Netlify."
+    });
   }
-  if(["PUT","PATCH","DELETE"].includes(request.method)) {
-    if(!sessionSecret||!(await checkToken(request,sessionSecret)))return json({error:"Unauthorized."},401);
-    const members=await readMembers(store);
-    if(request.method==="PUT") {
-      let form;try{form=await request.formData();}catch{return json({error:"Formulari nuk është i vlefshëm."},400);}
-      const role=clean(form.get("role")).toUpperCase(),name=clean(form.get("name"));
-      if(!role||!name)return json({error:"Emri dhe roli janë të detyrueshëm."},400);
-      if(members.length>=200)return json({error:"Member limit reached."},400);
-      const member={id:crypto.randomUUID(),role,name,gameId:clean(form.get("gameId")),tiktok:clean(form.get("tiktok"))};
-      const photo=form.get("photo");
-      if(photo && photo.size>0) {
-        if(!validatePhoto(photo))return json({error:"Fotoja duhet të jetë JPG, PNG ose WEBP dhe maksimumi 3 MB."},400);
-        member.photoKey=`photos/${member.id}`;member.photoVersion=Date.now().toString();
-        await store.set(member.photoKey,photo,{metadata:{contentType:photo.type}});
-      }
-      members.push(member);await writeMembers(store,members);
-      return json({members:publicMembers(members,request.url)});
+
+  if (path === "/login" && method === "POST") {
+    let body;
+
+    try {
+      body = JSON.parse(event.body || "{}");
+    } catch {
+      return response(400, { error: "Invalid request." });
     }
-    if(request.method==="PATCH") {
-      let form;try{form=await request.formData();}catch{return json({error:"Formulari nuk është i vlefshëm."},400);}
-      const id=clean(form.get("id"));const member=members.find(m=>m.id===id);
-      if(!member)return json({error:"Lojtari nuk u gjet."},404);
-      const oldKey=member.photoKey;
-      if(form.get("removePhoto")==="true") { delete member.photoKey;delete member.photoVersion; }
-      else {
-        const photo=form.get("photo");
-        if(!validatePhoto(photo))return json({error:"Fotoja duhet të jetë JPG, PNG ose WEBP dhe maksimumi 3 MB."},400);
-        member.photoKey=`photos/${member.id}-${Date.now()}`;member.photoVersion=Date.now().toString();
-        await store.set(member.photoKey,photo,{metadata:{contentType:photo.type}});
-      }
-      await writeMembers(store,members);
-      if(oldKey && oldKey!==member.photoKey)await store.delete(oldKey);
-      return json({members:publicMembers(members,request.url)});
+
+    const a = Buffer.from(String(body.password || ""));
+    const b = Buffer.from(getSecret());
+
+    if (a.length !== b.length || !timingSafeEqual(a, b)) {
+      return response(401, { error: "Fjalëkalim i gabuar." });
     }
-    const id=url.searchParams.get("id");if(!id)return json({error:"Member id is required."},400);
-    const member=members.find(m=>m.id===id);if(!member)return json({error:"Member not found."},404);
-    const updated=members.filter(m=>m.id!==id);await writeMembers(store,updated);
-    if(member.photoKey)await store.delete(member.photoKey);
-    return json({members:publicMembers(updated,request.url)});
+
+    return response(200, { token: createToken() });
   }
-  return json({error:"Method not allowed."},405);
-};
+
+  if (!authorized(event)) {
+    return response(401, { error: "Nuk je i autorizuar." });
+  }
+
+  try {
+    const store = getStore(STORE);
+    const players = await store.get(KEY, { type: "json" }) || [];
+
+    if (path === "/players" && method === "GET") {
+      return response(200, { players });
+    }
+
+    if (path === "/players" && method === "POST") {
+      const body = JSON.parse(event.body || "{}");
+
+      const name = String(body.name || "").trim();
+      const role = String(body.role || "").trim();
+      const photo = String(body.photo || "");
+
+      if (!name) {
+        return response(400, { error: "Shkruaj emrin." });
+      }
+
+      if (
+        photo &&
+        (!/^data:image\/(jpeg|png|webp);base64,/.test(photo) ||
+        photo.length > 5600000)
+      ) {
+        return response(400, { error: "Foto e pavlefshme." });
+      }
+
+      players.push({
+        id: randomUUID(),
+        name,
+        role,
+        photo,
+        createdAt: new Date().toISOString()
+      });
+
+      await store.setJSON(KEY, players);
+
+      return response(201, { ok: true });
+    }
+
+    const match = path.match(/^\/players\/([^/]+)$/);
+
+    if (match && method === "DELETE") {
+      const id = decodeURIComponent(match[1]);
+      const updated = players.filter(p => p.id !== id);
+
+      if (updated.length === players.length) {
+        return response(404, { error: "Lojtari nuk u gjet." });
+      }
+
+      await store.setJSON(KEY, updated);
+
+      return response(200, { ok: true });
+    }
+
+    return response(404, { error: "Endpoint nuk u gjet." });
+
+  } catch (error) {
+    console.error(error);
+    return response(500, {
+      error: "Gabim në server."
+    });
+  }
+}
